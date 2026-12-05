@@ -291,7 +291,7 @@ class KerberosProvider(OutpostModel, Provider):
 
     @property
     def icon_url(self) -> str | None:
-        return static("authentik/sources/kerberos.svg")
+        return static("authentik/sources/kerberos/light.png")
 
     @property
     def serializer(self) -> type[Serializer]:

@@ -15,6 +15,7 @@ import PFDisplay from "@patternfly/patternfly/utilities/Display/display.css";
 import PFSizing from "@patternfly/patternfly/utilities/Sizing/sizing.css";
 
 import { aki } from "#common/api/client";
+import { EVENT_REFRESH } from "#common/constants";
 
 import { AKElement } from "#elements/Base";
 import { setPageDetails } from "#elements/router/meta";
@@ -176,6 +177,15 @@ export class KerberosProviderViewPage extends AKElement {
         PFDescriptionList,
         PFSizing,
     ];
+
+    constructor() {
+        super();
+
+        this.addEventListener(EVENT_REFRESH, () => {
+            if (!this.provider?.pk) return;
+            this.fetchProvider(this.provider.pk);
+        });
+    }
 
     fetchCertificate(kpUuid: string) {
         return aki(CryptoApi).cryptoCertificatekeypairsRetrieve({ kpUuid });
