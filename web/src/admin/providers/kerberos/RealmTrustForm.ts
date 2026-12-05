@@ -56,6 +56,7 @@ export class RealmTrustForm extends ModelForm<KerberosRealmTrust, string, Kerber
                 patchedKerberosRealmTrustRequest: data,
             });
         }
+
         return aki(ProvidersApi).providersKerberosRealmTrustsCreate({
             kerberosRealmTrustRequest: data,
         });

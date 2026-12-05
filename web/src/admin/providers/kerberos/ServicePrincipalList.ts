@@ -38,6 +38,7 @@ function servicePrincipalRequest(item: KerberosServicePrincipal) {
 
 function keytabFilename(spn: string): string {
     const safeName = spn.replace(/[^a-zA-Z0-9._-]+/g, "_");
+
     return `${safeName || "service-principal"}.keytab`;
 }
 
@@ -79,16 +80,19 @@ export class ServicePrincipalList extends Table<KerberosServicePrincipal> {
         const serviceAccountIds = response.results
             .map((item) => item.serviceAccount)
             .filter((id): id is number => id !== undefined && id !== null);
+
         const names = await Promise.all(
             serviceAccountIds.map(async (id) => {
                 try {
                     const user = await aki(CoreApi).coreUsersRetrieve({ id });
+
                     return [id, user.username] as const;
                 } catch {
                     return null;
                 }
             }),
         );
+
         this.serviceAccountNames = new Map(
             names.filter((entry): entry is readonly [number, string] => entry !== null),
         );
@@ -118,6 +122,7 @@ export class ServicePrincipalList extends Table<KerberosServicePrincipal> {
 
     protected override renderToolbarSelected(): SlottedTemplateResult {
         const disabled = this.selectedElements.length < 1;
+
         return html`<ak-forms-delete-bulk
             object-label=${msg("Service principal(s)", {
                 id: "kerberos.service-principal.bulk-delete.object-label",
@@ -144,7 +149,9 @@ export class ServicePrincipalList extends Table<KerberosServicePrincipal> {
         const response = await aki(
             ProvidersApi,
         ).providersKerberosServicePrincipalsKeytabRetrieveRaw({ uuid: item.uuid });
+
         const payload: unknown = await response.raw.json();
+
         if (
             !payload ||
             typeof payload !== "object" ||
@@ -155,6 +162,7 @@ export class ServicePrincipalList extends Table<KerberosServicePrincipal> {
         }
 
         const bytes = Uint8Array.from(atob(payload.keytab), (character) => character.charCodeAt(0));
+
         downloadFile({
             content: bytes,
             filename: keytabFilename(item.spn),
@@ -164,6 +172,7 @@ export class ServicePrincipalList extends Table<KerberosServicePrincipal> {
 
     protected override row(item: KerberosServicePrincipal): SlottedTemplateResult[] {
         const targetCount = item.allowedDelegationTargets?.length ?? 0;
+
         return [
             item.spn,
             item.kvno,

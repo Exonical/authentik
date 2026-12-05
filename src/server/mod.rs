@@ -538,6 +538,9 @@ mod tests {
         // One byte over the limit.
         const BODY_SIZE: usize = 32 * 1024 * 1024 + 1;
 
+        // Feature combinations such as `kerberos` enable more than one rustls
+        // provider, so pick the same one as `ak_common::tls::init`.
+        drop(rustls::crypto::aws_lc_rs::default_provider().install_default());
         std::env::set_current_dir(env!("CARGO_MANIFEST_DIR")).expect("chdir to crate root");
         config::init().expect("init config");
         let read_body = || {

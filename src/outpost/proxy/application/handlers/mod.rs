@@ -447,6 +447,9 @@ mod tests {
     ];
 
     fn application(mode: ProxyMode, skip_path_regex: &str) -> Arc<Application> {
+        // Feature combinations such as `kerberos` enable more than one rustls
+        // provider, so pick the same one as `ak_common::tls::init`.
+        drop(rustls::crypto::aws_lc_rs::default_provider().install_default());
         let oidc = OpenIdConnectConfiguration::new(
             "https://authentik.example.com/application/o/app/".to_owned(),
             "https://authentik.example.com/application/o/authorize/".to_owned(),

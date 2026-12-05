@@ -26,6 +26,7 @@ import PFDescriptionList from "@patternfly/patternfly/components/DescriptionList
 
 function keytabFilename(remoteRealm: string, direction: DirectionEnum): string {
     const safeName = remoteRealm.replace(/[^a-zA-Z0-9._-]+/g, "_");
+
     return `${safeName || "realm-trust"}-${direction}.keytab`;
 }
 
@@ -55,6 +56,7 @@ function directionText(direction: DirectionEnum): {
             }),
         };
     }
+
     return {
         download: msg("Download incoming keytab", {
             id: "kerberos.realm-trust.incoming.download-keytab.label",
@@ -121,6 +123,7 @@ export class RealmTrustList extends Table<KerberosRealmTrust> {
 
     protected override renderToolbarSelected(): SlottedTemplateResult {
         const disabled = this.selectedElements.length < 1;
+
         return html`<ak-forms-delete-bulk
             object-label=${msg("Realm trust(s)", {
                 id: "kerberos.realm-trust.bulk-delete.object-label",
@@ -148,7 +151,9 @@ export class RealmTrustList extends Table<KerberosRealmTrust> {
             uuid: item.uuid,
             direction,
         });
+
         const payload: unknown = await response.raw.json();
+
         if (
             !payload ||
             typeof payload !== "object" ||
@@ -159,6 +164,7 @@ export class RealmTrustList extends Table<KerberosRealmTrust> {
         }
 
         const bytes = Uint8Array.from(atob(payload.keytab), (character) => character.charCodeAt(0));
+
         downloadFile({
             content: bytes,
             filename: keytabFilename(item.remoteRealm, direction),
@@ -183,6 +189,7 @@ export class RealmTrustList extends Table<KerberosRealmTrust> {
                 ${IconEditButton(RealmTrustForm, item.uuid)}
                 ${([DirectionEnum.Outgoing, DirectionEnum.Incoming] as const).map((direction) => {
                     const text = directionText(direction);
+
                     return html`
                         <button
                             class="pf-c-button pf-m-plain"

@@ -61,6 +61,7 @@ export class ServicePrincipalForm extends ModelForm<
         data: KerberosServicePrincipalRequest,
     ): Promise<KerberosServicePrincipal> {
         data.serviceAccount ??= null;
+
         if (!this.instance) {
             data.provider = this.providerID || 0;
         } else {
@@ -73,6 +74,7 @@ export class ServicePrincipalForm extends ModelForm<
                 patchedKerberosServicePrincipalRequest: data,
             });
         }
+
         return aki(ProvidersApi).providersKerberosServicePrincipalsCreate({
             kerberosServicePrincipalRequest: data,
         });
@@ -105,6 +107,7 @@ export class ServicePrincipalForm extends ModelForm<
                 id: "kerberos.service-principal.ticket-flags.disallow-server",
             })],
         ];
+
         return html`
             <ak-text-input
                 label=${msg("SPN", { id: "kerberos.service-principal.spn.label" })}
@@ -132,10 +135,13 @@ export class ServicePrincipalForm extends ModelForm<
                         const args: CoreUsersListRequest = {
                             ordering: "username",
                         };
+
                         if (query !== undefined) {
                             args.search = query;
                         }
+
                         const users = await aki(CoreApi).coreUsersList(args);
+
                         return users.results;
                     }}
                     .renderElement=${(user: User): string => user.username}

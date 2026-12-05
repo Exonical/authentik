@@ -96,8 +96,7 @@ impl KdcService for Dispatcher {
         self.tcp
             .load_full()
             .or_else(|| self.udp.load_full())
-            .map(|realms| realms.bare_error(code, now))
-            .unwrap_or_default()
+            .map_or_default(|realms| realms.bare_error(code, now))
     }
 }
 

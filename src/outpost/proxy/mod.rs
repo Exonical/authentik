@@ -359,6 +359,9 @@ mod tests {
         const BODY_SIZE: usize = 32 * 1024 * 1024 + 1;
         const HOST: &str = "app.example.com";
 
+        // Feature combinations such as `kerberos` enable more than one rustls
+        // provider, so pick the same one as `ak_common::tls::init`.
+        drop(rustls::crypto::aws_lc_rs::default_provider().install_default());
         ak_common::config::init().expect("init config");
         let outpost = Arc::new(ProxyOutpost::with_app(HOST).await);
         let request = axum::extract::Request::builder()

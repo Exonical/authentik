@@ -45,12 +45,10 @@ fn request(event: EventEnum, success: bool, state: &AuditState) -> KerberosAudit
         .as_ref()
         .and_then(|r| r.pa_types.as_ref())
         .and_then(|t| t.first())
-        .map(ToString::to_string)
-        .unwrap_or_default();
+        .map_or_default(ToString::to_string);
     let remote = state
         .cl_addr
-        .map(|ip| SocketAddr::new(ip, state.cl_port).to_string())
-        .unwrap_or_default();
+        .map_or_default(|ip| SocketAddr::new(ip, state.cl_port).to_string());
     let ticket = state
         .tkt_out_id
         .clone()

@@ -515,8 +515,7 @@ impl KadminRealm {
                 let name = rec
                     .principal
                     .as_deref()
-                    .map(String::from_utf8_lossy)
-                    .unwrap_or_default();
+                    .map_or_default(String::from_utf8_lossy);
                 self.create(caller, api_version, &name).await
             }
             WriteArgs::DeletePrincipal { api_version, princ } => {
@@ -649,8 +648,7 @@ impl KadminRealm {
         let name = rec
             .principal
             .as_deref()
-            .map(String::from_utf8_lossy)
-            .unwrap_or_default();
+            .map_or_default(String::from_utf8_lossy);
         let Some((name, realm)) = self.parse(&name) else {
             return kadm5::generic_ret(api, code::BAD_PRINCIPAL);
         };
