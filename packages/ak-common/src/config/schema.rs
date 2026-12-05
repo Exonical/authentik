@@ -6,10 +6,15 @@ use std::{
 use ipnet::IpNet;
 use serde::{Deserialize, Deserializer, Serialize, de::Error as _};
 
-pub(super) const KEYS_TO_PARSE_AS_LIST: [&str; 5] = [
+pub(super) const KEYS_TO_PARSE_AS_LIST: [&str; 10] = [
     "listen.http",
     "listen.https",
     "listen.metrics",
+    "listen.kerberos",
+    "listen.kpasswd",
+    "listen.kadmin",
+    "listen.iprop",
+    "listen.kkdcp",
     "listen.trusted_proxy_cidrs",
     "log.http_headers",
 ];

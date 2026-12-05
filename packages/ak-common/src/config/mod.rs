@@ -1463,6 +1463,30 @@ mod tests {
     }
 
     #[test]
+    fn env_list_kerberos_listeners() {
+        #[expect(unsafe_code, reason = "testing")]
+        // SAFETY: testing
+        unsafe {
+            env::set_var("AUTHENTIK_LISTEN__IPROP", "127.0.0.1:18754");
+            env::set_var("AUTHENTIK_LISTEN__KKDCP", "127.0.0.1:18443,[::1]:18443");
+        }
+
+        let (config, _) = super::Config::load(&[], None).expect("failed to load config");
+
+        assert_eq!(
+            config.listen.iprop,
+            ["127.0.0.1:18754".parse().expect("infallible")]
+        );
+        assert_eq!(
+            config.listen.kkdcp,
+            [
+                "127.0.0.1:18443".parse().expect("infallible"),
+                "[::1]:18443".parse().expect("infallible")
+            ]
+        );
+    }
+
+    #[test]
     fn env_string() {
         #[expect(unsafe_code, reason = "testing")]
         // SAFETY: testing
