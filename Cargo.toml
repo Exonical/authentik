@@ -60,7 +60,7 @@ hyper-util = { version = "= 0.1.21", features = [
 ipnet = { version = "= 2.12.3", features = ["serde"] }
 json-subscriber = "= 0.3.1"
 jsonwebtoken = { version = "= 11.1.0", features = ["aws_lc_rs"] }
-krb5-rs = { git = "https://github.com/Exonical/krb5-rs", rev = "4ab7921c0f7044e2a2448de9647d62aa77359343", default-features = false, features = [
+krb5-rs = { git = "https://github.com/Exonical/krb5-rs", rev = "661e9d8ba5baf767878a7de6c6c59f2bfa49d419", default-features = false, features = [
   "client",
   "kdc",
   "pkinit",
@@ -122,7 +122,7 @@ serde_repr = "= 0.1.21"
 serde_with = { version = "= 3.25.0", default-features = false, features = [
   "base64",
 ] }
-rasn = "= 0.28.15"
+rasn = "= 0.30.0"
 sha2 = "= 0.11.0"
 sqlx = { version = "= 0.9.1", default-features = false, features = [
   "runtime-tokio",

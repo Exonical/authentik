@@ -13,7 +13,7 @@ use krb5_rs::{
     gssapi::krb5::Krb5Acceptor,
     kdc::kdb::mit::{
         MitEntry,
-        dump::{DumpVersion, IpropHeader, write_dump},
+        dump::{DumpVersion, IpropHeader},
         parse_name_with_default,
         ulog::{Last, Time, Update, UpdateStatus, XdrReader, XdrWriter, update_from_entry},
         unparse_name,
@@ -33,7 +33,7 @@ use tokio::{
 use tracing::{info, warn};
 
 use super::{
-    kprop::Source,
+    kprop::{Source, write_dump},
     store::{ProviderStore, components},
 };
 
@@ -101,7 +101,15 @@ impl Mirror {
         let mut updates: Vec<Update> = new
             .iter()
             .filter(|(name, entry)| self.entries.get(*name) != Some(*entry))
-            .map(|(name, entry)| update_from_entry(self.entries.get(name), entry))
+            .filter_map(
+                |(name, entry)| match update_from_entry(self.entries.get(name), entry) {
+                    Ok(update) => Some(update),
+                    Err(err) => {
+                        warn!(%err, "skipping iprop update");
+                        None
+                    }
+                },
+            )
             .collect();
         updates.extend(
             self.entries

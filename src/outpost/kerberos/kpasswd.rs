@@ -150,8 +150,9 @@ impl Kpasswd {
         let changer = ApiChanger {
             store: &provider.store,
         };
+        let peer = krb5_rs::kdc::Peer::Inet(remote);
         let done =
-            Handle::current().block_on(process_request_with(&changer, &svc, &local, &remote, req));
+            Handle::current().block_on(process_request_with(&changer, &svc, &local, &peer, req));
         info!(realm, %remote, "{}", done.log);
         done.reply
     }

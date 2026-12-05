@@ -1486,8 +1486,9 @@ async fn replica_command(
 /// replica's own `krb5kdc` then issues tickets from it.
 #[tokio::test(flavor = "multi_thread")]
 async fn mit_interop_kprop() -> Result<()> {
+    use super::kprop::write_dump;
     use krb5_rs::{
-        kdc::kdb::mit::dump::{DumpVersion, write_dump},
+        kdc::kdb::mit::dump::DumpVersion,
         keytab::{FileKeytab, Keytab as _, KeytabEntry},
     };
     if !have_tools(&["kpropd", "krb5kdc", "kdb5_util", "kadmin.local"]) {

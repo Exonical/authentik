@@ -16,8 +16,8 @@ use krb5_rs::{
             kprop::{self, ErrorParties},
             master::{master_key_from_password, master_principal_named},
             mit::{
-                MitEntry,
-                dump::{DumpVersion, write_dump},
+                MitEntry, MitPolicy,
+                dump::{DumpVersion, policy_record, principal_record},
                 mkey::MasterKeys,
                 parse_name_with_default,
             },
@@ -40,6 +40,21 @@ use super::{
 const KPROP_PORT: u16 = 754;
 const CLOCKSKEW: Duration = Duration::from_secs(300);
 const MASTER_ENCTYPE: i32 = 18;
+
+pub(crate) fn write_dump(
+    version: DumpVersion,
+    entries: &[MitEntry],
+    policies: &[MitPolicy],
+) -> Vec<u8> {
+    let mut out = version.header().as_bytes().to_vec();
+    for entry in entries {
+        out.extend(principal_record(entry, version));
+    }
+    for policy in policies {
+        out.extend(policy_record(policy, version));
+    }
+    out
+}
 
 /// Sends AS and TGS requests to the provider's own KDC without a socket.
 struct LocalTransport(Arc<ProviderKdc>);

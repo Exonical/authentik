@@ -163,6 +163,7 @@ pub(crate) fn new_entry(
         allowed_to_delegate_to: Vec::new(),
         allowed_to_delegate_from: Vec::new(),
         require_auth: None,
+        session_enctypes: None,
         otp: None,
         pkinit_cert_match: None,
         policy: None,
