@@ -17,4 +17,5 @@ class KerberosKubernetesController(KubernetesController):
             DeploymentPort(3464, "kpasswd", "udp", 3464),
             DeploymentPort(3443, "kkdcp", "tcp", 3443),
             DeploymentPort(3749, "kadmin", "tcp", 3749),
+            DeploymentPort(3754, "iprop", "tcp", 3754),
         ]

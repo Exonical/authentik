@@ -481,19 +481,18 @@ external kiprop port `754` when publishing it to replicas. Configure:
 | `iprop_ulog_size`        | Number of incremental update-log entries to retain. Replicas that fall outside this window require a full resynchronization.                           |
 
 Configure each replica's `krb5.conf` with the outpost as the master and use
-the configured `kiprop/<host>` service principal. MIT `gokpropd`-compatible
+the configured `kiprop/<host>` service principal. MIT `kpropd`-compatible
 replicas can authenticate with a host principal listed in
 `iprop_allowed_replicas`. Updates are generated when the outpost refreshes its
 provider snapshot, using the same `kprop_interval` as full-dump propagation.
 The update granularity therefore follows that interval and the provider
 refresh cadence.
 
-Full-dump `kprop` remains useful for bootstrapping replicas and recovery. The
-upstream Go iprop server currently reports a full-resync cursor but does not
-expose a callback for initiating the replica's kprop transfer, so automatic
-MIT-style full-dump transfer after a `FullResync` request is not wired. Use
-the existing kprop configuration for full dumps when a replica needs to be
-reseeded.
+Full-dump `kprop` remains useful for bootstrapping replicas and recovery. When
+a replica falls behind the update log window and requests a full
+resynchronization (`IPROP_FULL_RESYNC` or `IPROP_FULL_RESYNC_EXT`), the outpost
+triggers a `kprop` full-dump transfer to the replica host using the configured
+`kprop` client credentials.
 
 Enable the provider's `trace_enabled` setting to emit KRB5_TRACE-style KDC
 protocol messages in the outpost log. Leave it disabled to avoid protocol
