@@ -1,6 +1,7 @@
 import "#admin/providers/kerberos/RealmTrustForm";
 import "#elements/forms/ConfirmationForm";
 import "#elements/forms/DeleteBulkForm";
+import PFDescriptionList from "@patternfly/patternfly/components/DescriptionList/description-list.css";
 
 import { aki } from "#common/api/client";
 import { downloadFile } from "#common/download";
@@ -21,8 +22,6 @@ import {
 import { msg } from "@lit/localize";
 import { CSSResult, html } from "lit";
 import { customElement, property } from "lit/decorators.js";
-
-import PFDescriptionList from "@patternfly/patternfly/components/DescriptionList/description-list.css";
 
 function keytabFilename(remoteRealm: string, direction: DirectionEnum): string {
     const safeName = remoteRealm.replace(/[^a-zA-Z0-9._-]+/g, "_");
@@ -144,10 +143,11 @@ export class RealmTrustList extends Table<KerberosRealmTrust> {
         </ak-forms-delete-bulk>`;
     }
 
-    private async downloadKeytab(item: KerberosRealmTrust, direction: DirectionEnum): Promise<void> {
-        const response = await aki(
-            ProvidersApi,
-        ).providersKerberosRealmTrustsKeytabRetrieveRaw({
+    private async downloadKeytab(
+        item: KerberosRealmTrust,
+        direction: DirectionEnum,
+    ): Promise<void> {
+        const response = await aki(ProvidersApi).providersKerberosRealmTrustsKeytabRetrieveRaw({
             uuid: item.uuid,
             direction,
         });

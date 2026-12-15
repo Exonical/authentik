@@ -2,6 +2,7 @@ import "#admin/providers/kerberos/ServicePrincipalForm";
 import "#elements/forms/ConfirmationForm";
 import "#elements/forms/DeleteBulkForm";
 import "#elements/forms/ModalForm";
+import PFDescriptionList from "@patternfly/patternfly/components/DescriptionList/description-list.css";
 
 import { aki } from "#common/api/client";
 import { downloadFile } from "#common/download";
@@ -22,8 +23,6 @@ import {
 import { msg } from "@lit/localize";
 import { CSSResult, html } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
-
-import PFDescriptionList from "@patternfly/patternfly/components/DescriptionList/description-list.css";
 
 function servicePrincipalRequest(item: KerberosServicePrincipal) {
     return {
@@ -177,9 +176,11 @@ export class ServicePrincipalList extends Table<KerberosServicePrincipal> {
             item.spn,
             item.kvno,
             item.serviceAccount ? (this.serviceAccountNames.get(item.serviceAccount) ?? "-") : "-",
-            html`${item.okToAuthAsDelegate
-                ? msg("Yes", { id: "kerberos.service-principal.delegation.yes" })
-                : msg("No", { id: "kerberos.service-principal.delegation.no" })}
+            html`${
+                item.okToAuthAsDelegate
+                    ? msg("Yes", { id: "kerberos.service-principal.delegation.yes" })
+                    : msg("No", { id: "kerberos.service-principal.delegation.no" })
+            }
             (${targetCount})`,
             html`<div class="ak-c-table__actions">
                 ${IconEditButton(ServicePrincipalForm, item.uuid)}

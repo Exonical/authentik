@@ -4,7 +4,6 @@ import "#elements/ak-array-input";
 import "#elements/ak-checkbox-group/ak-checkbox-group";
 import "#elements/forms/HorizontalFormElement";
 import "#elements/forms/SearchSelect/index";
-
 import { aki } from "#common/api/client";
 
 import { CheckboxPair } from "#elements/ak-checkbox-group/ak-checkbox-group";
@@ -82,30 +81,54 @@ export class ServicePrincipalForm extends ModelForm<
 
     protected override renderForm(): SlottedTemplateResult {
         const ticketFlags: CheckboxPair[] = [
-            ["requires_preauth", msg("Requires preauthentication", {
-                id: "kerberos.service-principal.ticket-flags.requires-preauth",
-            })],
-            ["requires_hwauth", msg("Requires hardware authentication", {
-                id: "kerberos.service-principal.ticket-flags.requires-hwauth",
-            })],
-            ["disallow_postdated", msg("Disallow postdated tickets", {
-                id: "kerberos.service-principal.ticket-flags.disallow-postdated",
-            })],
-            ["disallow_forwardable", msg("Disallow forwardable tickets", {
-                id: "kerberos.service-principal.ticket-flags.disallow-forwardable",
-            })],
-            ["disallow_proxiable", msg("Disallow proxiable tickets", {
-                id: "kerberos.service-principal.ticket-flags.disallow-proxiable",
-            })],
-            ["disallow_renewable", msg("Disallow renewable tickets", {
-                id: "kerberos.service-principal.ticket-flags.disallow-renewable",
-            })],
-            ["disallow_tgt_based", msg("Disallow TGT-based tickets", {
-                id: "kerberos.service-principal.ticket-flags.disallow-tgt-based",
-            })],
-            ["disallow_server", msg("Disallow service tickets", {
-                id: "kerberos.service-principal.ticket-flags.disallow-server",
-            })],
+            [
+                "requires_preauth",
+                msg("Requires preauthentication", {
+                    id: "kerberos.service-principal.ticket-flags.requires-preauth",
+                }),
+            ],
+            [
+                "requires_hwauth",
+                msg("Requires hardware authentication", {
+                    id: "kerberos.service-principal.ticket-flags.requires-hwauth",
+                }),
+            ],
+            [
+                "disallow_postdated",
+                msg("Disallow postdated tickets", {
+                    id: "kerberos.service-principal.ticket-flags.disallow-postdated",
+                }),
+            ],
+            [
+                "disallow_forwardable",
+                msg("Disallow forwardable tickets", {
+                    id: "kerberos.service-principal.ticket-flags.disallow-forwardable",
+                }),
+            ],
+            [
+                "disallow_proxiable",
+                msg("Disallow proxiable tickets", {
+                    id: "kerberos.service-principal.ticket-flags.disallow-proxiable",
+                }),
+            ],
+            [
+                "disallow_renewable",
+                msg("Disallow renewable tickets", {
+                    id: "kerberos.service-principal.ticket-flags.disallow-renewable",
+                }),
+            ],
+            [
+                "disallow_tgt_based",
+                msg("Disallow TGT-based tickets", {
+                    id: "kerberos.service-principal.ticket-flags.disallow-tgt-based",
+                }),
+            ],
+            [
+                "disallow_server",
+                msg("Disallow service tickets", {
+                    id: "kerberos.service-principal.ticket-flags.disallow-server",
+                }),
+            ],
         ];
 
         return html`

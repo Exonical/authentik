@@ -1,16 +1,11 @@
 import "#elements/ak-array-input";
 import "#components/ak-text-input";
-
 import { aki } from "#common/api/client";
 
 import { ModelForm } from "#elements/forms/ModelForm";
 import { SlottedTemplateResult } from "#elements/types";
 
-import {
-    KerberosRealmTrust,
-    KerberosRealmTrustRequest,
-    ProvidersApi,
-} from "@goauthentik/api";
+import { KerberosRealmTrust, KerberosRealmTrustRequest, ProvidersApi } from "@goauthentik/api";
 
 import { msg } from "@lit/localize";
 import { html } from "lit";
@@ -18,7 +13,11 @@ import { customElement, property } from "lit/decorators.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 
 @customElement("ak-kerberos-realm-trust-form")
-export class RealmTrustForm extends ModelForm<KerberosRealmTrust, string, KerberosRealmTrustRequest> {
+export class RealmTrustForm extends ModelForm<
+    KerberosRealmTrust,
+    string,
+    KerberosRealmTrustRequest
+> {
     public static override verboseName = msg("Realm trust", {
         id: "kerberos.realm-trust.verbose-name",
     });
