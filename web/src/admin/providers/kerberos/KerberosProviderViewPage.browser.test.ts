@@ -1,4 +1,5 @@
 import "#admin/providers/kerberos/KerberosProviderViewPage";
+import "#admin/providers/kerberos/RealmTrustForm";
 import { EVENT_REFRESH } from "#common/constants";
 
 import {
@@ -8,6 +9,7 @@ import {
     renderForm,
 } from "#admin/providers/kerberos/KerberosProviderFormForm";
 import type { KerberosProviderViewPage } from "#admin/providers/kerberos/KerberosProviderViewPage";
+import type { RealmTrustForm } from "#admin/providers/kerberos/RealmTrustForm";
 
 import { type KerberosProvider, ProvidersApi } from "@goauthentik/api";
 
@@ -154,5 +156,43 @@ describe("KerberosProviderViewPage", () => {
         });
 
         expect(retrieveSpy).toHaveBeenCalledTimes(2);
+    });
+});
+
+describe("RealmTrustForm", () => {
+    it("serializes edited capaths rows from ak-array-input", async () => {
+        const form = document.createElement("ak-kerberos-realm-trust-form") as RealmTrustForm;
+        form.viewportCheck = false;
+        form.providerID = 42;
+        document.body.appendChild(form);
+        mounted.add(form);
+
+        const arrayInput = await vi.waitFor(() => {
+            const el = form.renderRoot.querySelector<
+                HTMLElement & { items: string[]; toJSON(): string[] }
+            >("ak-array-input");
+
+            expect(el).not.toBeNull();
+
+            return el!;
+        });
+
+        arrayInput.items = [""];
+        await (arrayInput as unknown as { updateComplete: Promise<boolean> }).updateComplete;
+
+        const textInput = arrayInput.renderRoot.querySelector<HTMLElement & { value: string }>(
+            'ak-text-input[name="realm"]',
+        )!;
+
+        await (textInput as unknown as { updateComplete: Promise<boolean> }).updateComplete;
+
+        const nativeInput = textInput.renderRoot.querySelector<HTMLInputElement>("input")!;
+        nativeInput.value = "INTERMEDIATE.TEST";
+        nativeInput.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+        nativeInput.dispatchEvent(new Event("change", { bubbles: true, composed: true }));
+
+        await (arrayInput as unknown as { updateComplete: Promise<boolean> }).updateComplete;
+
+        expect(arrayInput.toJSON()).toEqual(["INTERMEDIATE.TEST"]);
     });
 });

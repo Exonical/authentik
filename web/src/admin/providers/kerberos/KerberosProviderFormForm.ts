@@ -38,6 +38,15 @@ export function principalUsernameAttributeName(value?: string): string {
     }
 }
 
+export function forwardArrayItemChange(event: Event) {
+    const host = event.currentTarget as HTMLElement;
+
+    if (event.target === host) return;
+
+    event.stopPropagation();
+    host.dispatchEvent(new Event("change", { bubbles: true, composed: true }));
+}
+
 export interface KerberosProviderFormProps {
     provider?: Partial<KerberosProvider> | null;
     errors?: ValidationError | null;
@@ -88,7 +97,8 @@ export function renderForm({ provider, errors, brand }: KerberosProviderFormProp
                         .row=${(indicator: string) => html`
                             <ak-text-input
                                 name="indicator"
-                                value="${indicator}"
+                                .value=${indicator}
+                                @change=${forwardArrayItemChange}
                                 placeholder=${msg("indicator", {
                                     id: "kerberos.pkinit-indicators.placeholder",
                                 })}
@@ -115,7 +125,8 @@ export function renderForm({ provider, errors, brand }: KerberosProviderFormProp
                         .row=${(indicator: string) => html`
                             <ak-text-input
                                 name="indicator"
-                                value="${indicator}"
+                                .value=${indicator}
+                                @change=${forwardArrayItemChange}
                                 placeholder=${msg("indicator", {
                                     id: "kerberos.spake-indicators.placeholder",
                                 })}
@@ -451,7 +462,8 @@ export function renderForm({ provider, errors, brand }: KerberosProviderFormProp
                         .row=${(replica: string) => html`
                             <ak-text-input
                                 name="replica"
-                                value="${replica}"
+                                .value=${replica}
+                                @change=${forwardArrayItemChange}
                                 placeholder="host/replica.example.com"
                                 input-hint="code"
                             ></ak-text-input>
@@ -503,7 +515,8 @@ export function renderForm({ provider, errors, brand }: KerberosProviderFormProp
                         .row=${(target: string) => html`
                             <ak-text-input
                                 name="target"
-                                value="${target}"
+                                .value=${target}
+                                @change=${forwardArrayItemChange}
                                 placeholder="kdc.example.com:754"
                                 input-hint="code"
                             ></ak-text-input>
@@ -568,7 +581,8 @@ export function renderForm({ provider, errors, brand }: KerberosProviderFormProp
                         .row=${(entry: string) => html`
                             <ak-text-input
                                 name="entry"
-                                value="${entry}"
+                                .value=${entry}
+                                @change=${forwardArrayItemChange}
                                 placeholder="admin *"
                                 input-hint="code"
                             ></ak-text-input>
@@ -636,7 +650,8 @@ export function renderForm({ provider, errors, brand }: KerberosProviderFormProp
                         .row=${(indicator: string) => html`
                             <ak-text-input
                                 name="indicator"
-                                value="${indicator}"
+                                .value=${indicator}
+                                @change=${forwardArrayItemChange}
                                 placeholder=${msg("indicator", {
                                     id: "kerberos.otp-indicators.placeholder",
                                 })}

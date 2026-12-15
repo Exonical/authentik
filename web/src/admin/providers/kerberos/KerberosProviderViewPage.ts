@@ -187,8 +187,10 @@ export class KerberosProviderViewPage extends AKElement {
         });
     }
 
-    fetchCertificate(kpUuid: string) {
-        return aki(CryptoApi).cryptoCertificatekeypairsRetrieve({ kpUuid });
+    fetchCertificate(kpUuid: string): Promise<CertificateKeyPair | null> {
+        return aki(CryptoApi)
+            .cryptoCertificatekeypairsRetrieve({ kpUuid })
+            .catch(() => null);
     }
 
     fetchPkinitCertificate(kpUuid: string) {

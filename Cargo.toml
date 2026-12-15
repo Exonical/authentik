@@ -60,7 +60,7 @@ hyper-util = { version = "= 0.1.21", features = [
 ipnet = { version = "= 2.12.3", features = ["serde"] }
 json-subscriber = "= 0.3.1"
 jsonwebtoken = { version = "= 11.1.0", features = ["aws_lc_rs"] }
-krb5-rs = { git = "https://github.com/Exonical/krb5-rs", rev = "661e9d8ba5baf767878a7de6c6c59f2bfa49d419", default-features = false, features = [
+krb5-rs = { git = "https://github.com/Exonical/krb5-rs", rev = "4ece5095a68ed7c1be6f70919bd2e733879c9f8b", default-features = false, features = [
   "client",
   "kdc",
   "pkinit",

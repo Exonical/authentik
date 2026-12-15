@@ -5,6 +5,8 @@ import { aki } from "#common/api/client";
 import { ModelForm } from "#elements/forms/ModelForm";
 import { SlottedTemplateResult } from "#elements/types";
 
+import { forwardArrayItemChange } from "#admin/providers/kerberos/KerberosProviderFormForm";
+
 import { KerberosRealmTrust, KerberosRealmTrustRequest, ProvidersApi } from "@goauthentik/api";
 
 import { msg } from "@lit/localize";
@@ -89,7 +91,8 @@ export class RealmTrustForm extends ModelForm<
                     .row=${(realm: string) => html`
                         <ak-text-input
                             name="realm"
-                            value="${realm}"
+                            .value=${realm}
+                            @change=${forwardArrayItemChange}
                             placeholder="INTERMEDIATE.EXAMPLE"
                             input-hint="code"
                         ></ak-text-input>

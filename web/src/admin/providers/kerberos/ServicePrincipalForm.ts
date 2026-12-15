@@ -10,6 +10,8 @@ import { CheckboxPair } from "#elements/ak-checkbox-group/ak-checkbox-group";
 import { ModelForm } from "#elements/forms/ModelForm";
 import { SlottedTemplateResult } from "#elements/types";
 
+import { forwardArrayItemChange } from "#admin/providers/kerberos/KerberosProviderFormForm";
+
 import {
     CoreApi,
     CoreUsersListRequest,
@@ -212,7 +214,8 @@ export class ServicePrincipalForm extends ModelForm<
                     .row=${(indicator: string) => html`
                         <ak-text-input
                             name="indicator"
-                            value="${indicator}"
+                            .value=${indicator}
+                            @change=${forwardArrayItemChange}
                             placeholder=${msg("indicator", {
                                 id: "kerberos.service-principal.required-auth-indicators.placeholder",
                             })}
@@ -255,7 +258,8 @@ export class ServicePrincipalForm extends ModelForm<
                     .row=${(target: string) => html`
                         <ak-text-input
                             name="target"
-                            value="${target}"
+                            .value=${target}
+                            @change=${forwardArrayItemChange}
                             placeholder=${msg("service/hostname", {
                                 id: "kerberos.service-principal.allowed-targets.placeholder",
                             })}
